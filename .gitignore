@@ -190,3 +190,7 @@ mcpb/dist/
 mcpb/assets/
 mcpb/.mcpbignore
 native/gen/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
