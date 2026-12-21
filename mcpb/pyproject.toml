@@ -1,0 +1,25 @@
+# Runtime environment of the .mcpb bundle: Claude Desktop launches
+# `uv run --directory <bundle> python -m podmanmcp.server`, and uv installs
+# these on first start. The code itself comes from <bundle>/src (PYTHONPATH),
+# so this project is not built or installed (BUG-110).
+# Keep in step with [project].dependencies in the repo-root pyproject.toml.
+[project]
+name = "podman-mcp-bundle"
+version = "3.5.3"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=3.4.4,<4",
+    "prefab-ui>=0.14.0",
+    "pydantic>=2.0.0,<3.0.0",
+    "python-dotenv>=0.19.0",
+    "anyio>=3.6.0,<5.0.0",
+    "structlog>=23.1.0,<25.0.0",
+    "fastapi>=0.68.0,<1.0.0",
+    "uvicorn>=0.15.0,<1.0.0",
+    "httpx>=0.23.0,<1.0.0",
+    "requests>=2.20.0,<3.0.0",
+    "podman>=5.8.0,<6",
+]
+
+[tool.uv]
+package = false
