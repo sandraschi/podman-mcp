@@ -101,10 +101,7 @@ def get_podman_command() -> list[str]:
             # and would eat every "\" in "C:\...\podman.exe" (WinError 2 ghost).
             # Non-POSIX mode keeps grouping quotes in the token, so strip them.
             parts = shlex.split(env_cmd, posix=os.name != "nt")
-            cmd = [
-                p[1:-1] if len(p) >= 2 and p.startswith('"') and p.endswith('"') else p
-                for p in parts
-            ]
+            cmd = [p[1:-1] if len(p) >= 2 and p.startswith('"') and p.endswith('"') else p for p in parts]
             log.info("Using Podman command from PODMAN_CMD env", command=cmd)
             return cmd
         except Exception as e:

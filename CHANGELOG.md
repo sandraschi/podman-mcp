@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Sampling handler**: the server's own LLM handler had a signature and return type FastMCP does not accept, so it failed on every call (fleet BUG-135). It now answers text requests and names a missing model. No tool samples yet.
+- **Docs**: removed `agentic_container_workflow`, which does not exist; the multi-step tool is `manage_agentic`.
 - **Tools page actually executes**: the Execute button was dead (no handler). New `POST /api/tools/call` (9 manage_* allowlist, default ops, JSON params, TypeError-safe) + per-card params input, output panel, running state; 4 bridge tests.
 - **Dashboard**: CPU cores + memory now come from engine info instead of hardcoded stubs.
 - **PODMAN_CMD fix**: platform-aware shlex split (POSIX mode ate Windows backslashes); regression tests.

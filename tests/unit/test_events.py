@@ -33,7 +33,5 @@ def test_parse_skips_blank_and_garbage():
 
 
 def test_parse_limit():
-    lines = "\n".join(
-        f'{{"Action": "a{i}", "Type": "container", "time": {i}}}' for i in range(10)
-    )
+    lines = "\n".join(f'{{"Action": "a{i}", "Type": "container", "time": {i}}}' for i in range(10))
     assert len(parse_podman_events(lines, limit=3)) == 3

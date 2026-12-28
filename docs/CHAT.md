@@ -67,4 +67,4 @@ Uses the Podman SDK directly, not CLI subprocess.
 
 ## SEP-1577 Sampling
 
-`agentic_container_workflow` uses FastMCP 3.4 `ctx.sample()` for autonomous multi-step orchestration. The LLM plans and executes tool calls without client round-trips. Falls back to structured guidance when sampling is unavailable (no Ollama/LM Studio configured).
+No tool uses `ctx.sample()` at present. The server has a handler that answers text-only sampling requests with Ollama / LM Studio (`PODMAN_MCP_SAMPLING_*`) when the client has no sampling. For multi-step work use `manage_agentic`, which needs no LLM.

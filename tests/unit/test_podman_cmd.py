@@ -7,9 +7,7 @@ from podmanmcp import podman_context
 
 def test_windows_path_backslashes_preserved(monkeypatch):
     monkeypatch.setattr(os, "name", "nt")
-    monkeypatch.setenv(
-        "PODMAN_CMD", r"C:\Users\sandr\AppData\Local\Programs\Podman\podman.exe"
-    )
+    monkeypatch.setenv("PODMAN_CMD", r"C:\Users\sandr\AppData\Local\Programs\Podman\podman.exe")
     cmd = podman_context.get_podman_command()
     assert cmd == [r"C:\Users\sandr\AppData\Local\Programs\Podman\podman.exe"]
 

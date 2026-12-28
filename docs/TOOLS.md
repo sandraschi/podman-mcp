@@ -105,8 +105,7 @@ Transport: streamable HTTP (SSE)
 
 | Tool | Purpose | Requires |
 |------|---------|----------|
-| `agentic_container_workflow` | Autonomous multi-step orchestration via `ctx.sample()` | Sampling-capable client + Ollama/LM Studio |
-| `agentic_workflow` | Deterministic multi-step: deploy, cleanup, diagnose, rollback | Nothing (uses Podman SDK directly) |
+| `manage_agentic` | Deterministic multi-step: deploy, cleanup, diagnose, rollback | Nothing (uses Podman SDK directly) |
 
 ### Prefab Cards (in-chat rich UI)
 

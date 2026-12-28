@@ -311,7 +311,7 @@ PodmanMCP provides a set of high-level tools via the Model Context Protocol (MCP
 | `system_management` | Get Podman system information and disk usage. | `action` (str), `**kwargs` |
 | `podman_desktop_status` | [Windows] Check status of Podman Machine and daemon. | `refresh` (bool) |
 | `podman_daemon_recover` | [Windows] Attempt to recover a hung Podman CLI. | `force` (bool) |
-| `agentic_container_workflow` | [SEP-1577] Execute complex multi-step container goals. | `goal` (str) |
+| `manage_agentic` | Multi-step workflows: deploy_compose, cleanup, diagnose, rollback, health_sweep. | `operation` (str), `project_path` (str), `dry_run` (bool) |
 
 ### Contextual Discovery
 
